@@ -60,6 +60,13 @@ class UsersService:
                 return None
             return self.repo(current_session).update(origin_user, valid_data).to_dict()
 
+    def get_by_email(self, email):
+        with self.session() as current_session:
+            user = self.repo(current_session).get_by_email(email)
+            if user:
+                user = user.to_dict()
+        return user
+
 
 
 user_service = UsersService(UserRepository)

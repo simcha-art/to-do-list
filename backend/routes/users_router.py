@@ -1,7 +1,7 @@
 from flask import Blueprint, jsonify, request
 from werkzeug.exceptions import abort
 from services.users_service import user_service
-from services.auth_service import generate_token, auth_decorator
+from services.auth_service import generate_token, auth_decorator, required_role
 
 
 router = Blueprint("users", __name__)
@@ -32,4 +32,14 @@ def update_user_details(id):
         abort(404, f"user {id} not found")
     token = generate_token(updated_user)
     return jsonify({"success": True, "data": {"user": updated_user, "token": token}}), 200
+
+@router.get("/<string:email>")
+@auth_decorator
+@required_role("p_admin")
+def get_user_by_email(email):
+    user = user_service.get_by_email(email)
+    if not user:
+        abort(404, "user not found")
+    return jsonify({"success": True, "data": user})
+ 
 

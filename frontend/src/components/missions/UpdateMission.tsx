@@ -2,13 +2,13 @@ import type { PropCard } from "./MissionCard";
 import type { Mission } from "../../types";
 import { useAxios } from "../../hooks/useAxios";
 import { useParams } from "react-router-dom";
-import type { GenericFormProps } from "../generics/GenericForm";
+import type { Feild } from "../generics/GenericForm";
 import GenericForm from "../generics/GenericForm";
 import GenericFormCard from "../generics/GenericFormCard";
 
 function UpdateMission({ item }: PropCard) {
     const { loading, error, fetchApi } = useAxios<Mission>();
-    const feilds: GenericFormProps["feilds"] = [
+    const feilds: Feild[] = [
         {
             feildName: "title",
             label: "Title",

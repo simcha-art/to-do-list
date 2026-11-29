@@ -50,7 +50,7 @@ class MissionRepository(BaseRepository):
 
 
 class GroupRepository(BaseRepository):
-    def __init__(self, session, cls):
+    def __init__(self, session):
         super().__init__(session, Group)
 
 

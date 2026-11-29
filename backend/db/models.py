@@ -20,7 +20,7 @@ class User(Base):
     
     managed_group: Mapped["Group"] = relationship(
         back_populates="admin", 
-        foreign_keys="groups.admin_id",
+        foreign_keys="Group.admin_id",
         uselist=False
         )
     missions: Mapped[List["Mission"]] = relationship(back_populates="user", cascade="all, delete-orphan")
@@ -76,7 +76,7 @@ class Group(Base):
     name: Mapped[str]
 
     admin: Mapped["User"] = relationship(
-        back_populates="groups",
+        back_populates="managed_group",
         foreign_keys=[admin_id]
         )
     users: Mapped[List["User"]] = relationship(

@@ -21,6 +21,7 @@ export interface Mission {
 
 export interface Group {
     id: number,
+    admin_id?: number,
     name: string,
     admin: User,
     users: User[]

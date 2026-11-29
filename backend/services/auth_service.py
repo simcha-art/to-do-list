@@ -1,5 +1,6 @@
 import jwt
 from flask import request, abort
+from functools import wraps
 import os
 
 from dotenv import load_dotenv
@@ -30,6 +31,21 @@ def authentication():
         print(e)
         abort(401, "You are unauthorized")
 
+def authorization(role: str):
+    if request.method == "OPTIONS":
+        return 
+
+    if not request.user["role"] == role:
+        abort(403, "unAuthorized")
+
+def required_role(role: str):
+    def authorization_decorator(func):
+        @wraps(func)
+        def wrapper(*args, **kwargs):
+            authorization(role)
+            return func(*args, **kwargs)
+        return wrapper
+    return authorization_decorator
 
 def auth_decorator(func):
     def wrapper(*args, **kwargs):

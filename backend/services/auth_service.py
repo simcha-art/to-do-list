@@ -14,7 +14,8 @@ def generate_token(user):
     payload = {
         "id": user["id"],
         "name": user["name"],
-        "email": user["email"]
+        "email": user["email"],
+        "role": user["role"]
     }
     return jwt.encode(payload, JWT_SECRET, algorithm=JWT_ALGORITHM)
 
@@ -35,7 +36,8 @@ def authorization(role: str):
     if request.method == "OPTIONS":
         return 
 
-    if not request.user["role"] == role:
+    print(request.user)
+    if not request.user.get("role") == role:
         abort(403, "unAuthorized")
 
 def required_role(role: str):

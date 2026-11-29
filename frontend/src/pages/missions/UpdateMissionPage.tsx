@@ -17,7 +17,7 @@ function UpdateMissionPage() {
                 {loading ? (
                     <Loader />
                 ) : mission ? (
-                    <UpdateMission mission={mission} />
+                    <UpdateMission item={mission} />
                 ) : (
                     <Alert color="red">{error}</Alert>
                 )}

@@ -24,11 +24,15 @@ function CardsList<T extends { id: number }>({
                 {loading ? (
                     <Loader />
                 ) : dataList ? (
-                    <Stack>
-                        {dataList.map((d) => (
-                                <CardElement item={d} key={d.id}/>
-                        ))}
-                    </Stack>
+                    dataList.length > 0 ? (
+                        <Stack>
+                            {dataList.map((d) => (
+                                <CardElement item={d} key={d.id} />
+                            ))}
+                        </Stack>
+                    ) : (
+                        <Alert color="green">The list is empty</Alert>
+                    )
                 ) : (
                     error && <Alert color="red">{error}</Alert>
                 )}

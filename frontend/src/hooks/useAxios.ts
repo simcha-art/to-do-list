@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { api } from "../api/api";
-import type { Mission, User } from "../types";
 import axios from "axios";
 
 export type Method = "POST" | "PUT" | "DELETE" | "GET"
@@ -11,7 +10,7 @@ export function useAxios<T>() {
     const [loading, setLoading] = useState<boolean>(false)
     const [error, setError] = useState<string>("")
     const [data, setData] = useState<T>()
-    async function fetchApi(url: string, method: Method, body: Partial<User> | Partial<Mission>): Promise<T | undefined> {
+    async function fetchApi(url: string, method: Method, body: Partial<T> | {}): Promise<T | undefined> {
         try {
             setLoading(true);
             setError("");

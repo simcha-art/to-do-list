@@ -1,7 +1,7 @@
 import { useAxios } from "../../hooks/useAxios";
 import { useAtomValue } from "jotai";
 import { UserAtom } from "../../atoms/UserAtom";
-import GenericForm, { type GenericFormProps } from "../generics/GenericForm";
+import GenericForm, { type Feild } from "../generics/GenericForm";
 import GenericFormCard from "../generics/GenericFormCard";
 
 interface valuesProp {
@@ -14,7 +14,7 @@ interface valuesProp {
 
 function NewMissionForm() {
     const { loading, error, fetchApi } = useAxios();
-    const feilds: GenericFormProps["feilds"] = [
+    const feilds: Feild[] = [
         {
             feildName: "title",
             initialValue: "",

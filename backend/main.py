@@ -5,6 +5,7 @@ import os
 from flask_cors import CORS
 from routes.users_router import router as users_router
 from routes.missions_router import router as missions_router
+from routes.groups_router import router as groups_router
 from dotenv import load_dotenv
 from werkzeug.exceptions import HTTPException
 
@@ -27,6 +28,7 @@ def health():
 
 app.register_blueprint(missions_router, url_prefix="/missions")
 app.register_blueprint(users_router, url_prefix="/users")
+app.register_blueprint(groups_router, url_prefix="/groups")
 
 @app.before_request
 def logger():

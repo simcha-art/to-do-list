@@ -1,6 +1,5 @@
 from flask import Blueprint, request, jsonify, abort
 from services.missions_service import mission_service
-from flask import Blueprint, request, abort
 from services.auth_service import authentication
 import os
 from dotenv import load_dotenv

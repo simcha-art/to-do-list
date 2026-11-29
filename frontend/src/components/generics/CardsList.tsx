@@ -1,5 +1,4 @@
 import { Alert, Center, Loader, Stack, Title } from "@mantine/core";
-import GenericCard from "./GenericCard";
 
 interface CardsListProps<T extends { id: number }> {
     CardElement: React.ComponentType<{ item: T }>;
@@ -27,9 +26,7 @@ function CardsList<T extends { id: number }>({
                 ) : dataList ? (
                     <Stack>
                         {dataList.map((d) => (
-                            <GenericCard key={d.id}>
-                                <CardElement item={d}/>
-                            </GenericCard>
+                                <CardElement item={d} key={d.id}/>
                         ))}
                     </Stack>
                 ) : (

@@ -3,7 +3,7 @@ import { MaskedDateInput } from "@mantine/dates";
 import { useForm } from "@mantine/form";
 import { useState } from "react";
 
-interface Feild {
+export interface Feild {
     feildName: string;
     label: string;
     placeHolder?: string;
@@ -11,7 +11,7 @@ interface Feild {
     type: "text" | "password" | "number" | "date" | "textarea" | "email"
 }
 
-export interface GenericFormProps {
+interface GenericFormProps {
     feilds: Feild[];
     buttonTitle: string;
     onSubmit: (values: any) => void | Promise<any>;

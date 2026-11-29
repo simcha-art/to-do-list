@@ -94,7 +94,8 @@ class Group(Base):
             "admin": {
                 "id": self.admin.id,
                 "name": self.admin.name,
-                "email": self.admin.email
+                "email": self.admin.email,
+                "role": self.admin.role
             },
             "users": [
                 user.to_dict() for user in self.users

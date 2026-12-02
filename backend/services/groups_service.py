@@ -26,6 +26,8 @@ class GroupService:
                 abort(404, f"user with email {admin_email} not found")
             if user.role == "group_admin":
                 abort(409, "The user is already an admin of another group")
+            elif user.role == "p_admin":
+                abort(400, "primary admin connot be change to a group admin")
             user = users_repo.update(user, {"role": "group_admin"})
             admin_id = user.id
             return groups_repo.create({"name": name, "admin_id": admin_id}).to_dict()

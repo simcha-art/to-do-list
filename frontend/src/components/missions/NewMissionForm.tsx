@@ -14,7 +14,7 @@ interface valuesProp {
 
 function NewMissionForm() {
     const { loading, error, fetchApi } = useAxios();
-    const feilds: Feild[] = [
+    const fields: Feild[] = [
         {
             feildName: "title",
             initialValue: "",
@@ -49,7 +49,7 @@ function NewMissionForm() {
                     title="New Mission"
                     form={
                         <GenericForm
-                            feilds={feilds}
+                            fields={fields}
                             buttonTitle="Send"
                             error={error}
                             loading={loading}

@@ -8,7 +8,7 @@ import GenericFormCard from "../generics/GenericFormCard";
 
 function UpdateMission({ item }: PropCard) {
     const { loading, error, fetchApi } = useAxios<Mission>();
-    const feilds: Feild[] = [
+    const fields: Feild[] = [
         {
             feildName: "title",
             label: "Title",
@@ -46,7 +46,7 @@ function UpdateMission({ item }: PropCard) {
             title="Update Mission Details"
             form={
                 <GenericForm
-                    feilds={feilds}
+                    fields={fields}
                     error={error}
                     loading={loading}
                     buttonTitle="Send"

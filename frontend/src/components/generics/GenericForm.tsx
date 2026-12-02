@@ -12,7 +12,7 @@ export interface Feild {
 }
 
 interface GenericFormProps {
-    feilds: Feild[];
+    fields: Feild[];
     buttonTitle: string;
     onSubmit: (values: any) => void | Promise<any>;
     loading: boolean,
@@ -21,10 +21,10 @@ interface GenericFormProps {
 }
 
 
-function GenericForm({ feilds, buttonTitle, onSubmit, loading, error, successMessage }: GenericFormProps) {
+function GenericForm({ fields, buttonTitle, onSubmit, loading, error, successMessage }: GenericFormProps) {
     const [successMsg, setSuccessMsg] = useState("")
     const initialValues: {[key: string]: any} = {}
-    feilds.forEach(f => {
+    fields.forEach(f => {
         const {feildName, initialValue} = f
         initialValues[feildName] = initialValue
     })
@@ -40,7 +40,7 @@ function GenericForm({ feilds, buttonTitle, onSubmit, loading, error, successMes
             })}>
             <Flex direction={"column"} gap={"lg"} justify={"center"}>
 
-            {feilds.map(f => {
+            {fields.map(f => {
                 switch (f.type){
                     case "text":
                         return <TextInput label={f.label} key={f.feildName} placeholder={f.placeHolder} {...form.getInputProps(f.feildName)}/>

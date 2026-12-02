@@ -15,7 +15,7 @@ function UpdateUserDetails_v2({ user, toggle }: UserCardProps) {
     const { error, loading, fetchApi } = useAxios<{user: Partial<User>, token: string}>();
     const setUser = useSetAtom(UserAtom);
     const { name, email } = user;
-    const feilds: Feild[] = [
+    const fields: Feild[] = [
         {
             feildName: "name",
             initialValue: name,
@@ -59,7 +59,7 @@ function UpdateUserDetails_v2({ user, toggle }: UserCardProps) {
     }
     const form = (
         <GenericForm
-            feilds={feilds}
+            fields={fields}
             error={error}
             loading={loading}
             buttonTitle="Update"

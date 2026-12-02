@@ -9,7 +9,7 @@ import GenericForm, { type Feild } from "../generics/GenericForm";
 import GenericFormCard from "../generics/GenericFormCard";
 
 function LoginForm_v2({ onSuccess }: { onSuccess: () => void }) {
-    const feilds: Feild[] = [
+    const fields: Feild[] = [
         {
             feildName: "email",
             initialValue: "",
@@ -47,7 +47,7 @@ function LoginForm_v2({ onSuccess }: { onSuccess: () => void }) {
         <GenericForm
             loading={loading}
             error={error}
-            feilds={feilds}
+            fields={fields}
             buttonTitle="Login"
             onSubmit={handleSubmit}
         />

@@ -8,7 +8,7 @@ import GenericForm from "../generics/GenericForm";
 import GenericFormCard from "../generics/GenericFormCard";
 
 function Register_v2({ onSuccess }: { onSuccess: () => void }) {
-    const feilds: Feild[] = [
+    const fields: Feild[] = [
         {
             feildName: "name",
             initialValue: "",
@@ -55,7 +55,7 @@ function Register_v2({ onSuccess }: { onSuccess: () => void }) {
             title="Register"
             form={
                 <GenericForm
-                    feilds={feilds}
+                    fields={fields}
                     buttonTitle="Register"
                     error={error}
                     loading={loading}

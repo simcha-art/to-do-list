@@ -10,13 +10,15 @@ import Layout from "./components/Layout";
 import Protected from "./components/Protected";
 import { useSetAtom } from "jotai";
 import { UserAtom } from "./atoms/UserAtom";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import GroupsPage from "./pages/groups/GroupsPage";
 import { useAxios } from "./hooks/useAxios";
 import type { User } from "./types";
+import { Loader } from "@mantine/core";
 
 function App() {
     const {fetchApi} = useAxios<User>()
+    const [loading, setLoading] = useState<boolean>(true)
     const setUser = useSetAtom(UserAtom)
     useEffect(() => {
         fetchApi("/users/me", "GET", {})
@@ -25,13 +27,18 @@ function App() {
                 setUser(user)
             }
         })
-    }, [])
+        .catch(() => setUser({}))
+        .finally(() => setLoading(false))
+    }, [setLoading, setUser])
     
+    if (loading) return <Loader />
     return (
         <>
             <BrowserRouter>
                 <Routes>
                     <Route element={<Layout />}>
+                        {loading ? <Route element={<Loader />}/> : 
+                        <>
                         <Route path="/login" element={<LoginPage />}/>
                         <Route path="/register" element={<RegisterPage />}/>
                         <Route element={<Protected/>}>
@@ -42,6 +49,9 @@ function App() {
                             <Route path="/new-mission" element={<NewMissionForm />}/>
                             <Route path="/groups" element={<GroupsPage />}/>
                         </Route>
+                        </>
+                        }
+
                     </Route>
                 </Routes>
             </BrowserRouter>

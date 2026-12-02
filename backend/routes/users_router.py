@@ -22,6 +22,12 @@ def create_user():
     token = generate_token(new_user)
     return jsonify({"success": True, "data": {"user": new_user, "token": token}}), 201
 
+@router.get("/me")
+@auth_decorator
+def get_user_details():
+    user = request.user
+    user = user_service.get_by_email(user["email"])
+    return jsonify({"success": True, "data": user})
 
 @router.put("/<string:id>")
 @auth_decorator
@@ -32,6 +38,7 @@ def update_user_details(id):
         abort(404, f"user {id} not found")
     token = generate_token(updated_user)
     return jsonify({"success": True, "data": {"user": updated_user, "token": token}}), 200
+
 
 @router.get("/<string:email>")
 @auth_decorator

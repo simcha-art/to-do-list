@@ -33,11 +33,10 @@ function LoginForm_v2({ onSuccess }: { onSuccess: () => void }) {
         const data = await fetchApi("/users/login", "POST", values);
         if (data) {
             const {user, token} = data
-            const { id, name, email, missions } = user;
+            const { id, name, email, role ,missions } = user;
 
             setMissions(missions);
-            setUser({ id, name, email });
-            localStorage.setItem("user", JSON.stringify({ id, name, email }));
+            setUser({ id, name, email, role });
             localStorage.setItem("token", token)
             onSuccess();
         }

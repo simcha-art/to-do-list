@@ -46,11 +46,10 @@ function UpdateUserDetails_v2({ user, toggle }: UserCardProps) {
             const data = await fetchApi(`/users/${user.id}`, "PUT", values);
             if (data) {
                 let {user: updatedUser, token} = data
-                const {id, name, email} = updatedUser
-                updatedUser = {id, name, email}
-                localStorage.setItem("user", JSON.stringify(updatedUser));
+                const {id, name, email, role} = updatedUser
+                updatedUser = {id, name, email, role}
                 localStorage.setItem("token", token)
-                setUser(updatedUser);
+                setUser(updatedUser)
                 toggle();
             }
         } catch (error) {

@@ -41,10 +41,10 @@ function Register_v2({ onSuccess }: { onSuccess: () => void }) {
                 id: user.id,
                 name: user.name,
                 email: user.email,
+                role: user.role
             };
 
             setUser(new_user);
-            localStorage.setItem("user", JSON.stringify(new_user));
             localStorage.setItem("token", token)
             onSuccess();
         }

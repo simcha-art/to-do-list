@@ -12,18 +12,20 @@ import { useSetAtom } from "jotai";
 import { UserAtom } from "./atoms/UserAtom";
 import { useEffect } from "react";
 import GroupsPage from "./pages/groups/GroupsPage";
+import { useAxios } from "./hooks/useAxios";
+import type { User } from "./types";
 
 function App() {
+    const {fetchApi} = useAxios<User>()
     const setUser = useSetAtom(UserAtom)
     useEffect(() => {
-        const user = localStorage.getItem("user")
-        if (user) {
-            setUser(JSON.parse(user))
-        } else {
-            setUser({})
-        }
-
-    }, [setUser])
+        fetchApi("/users/me", "GET", {})
+        .then(user => {
+            if (user) {
+                setUser(user)
+            }
+        })
+    }, [])
     
     return (
         <>

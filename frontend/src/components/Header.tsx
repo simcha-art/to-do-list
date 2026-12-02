@@ -6,10 +6,10 @@ import { UserAtom } from "../atoms/UserAtom"
 function Header() {
     const setUser = useSetAtom(UserAtom)
     const navigate = useNavigate()
-    const is_logged = localStorage.getItem("user")
+    const is_logged = localStorage.getItem("token")
     function logout(){
-        localStorage.removeItem("user")
         setUser({})
+        localStorage.removeItem("token")
         navigate("/login")
     }
   return (

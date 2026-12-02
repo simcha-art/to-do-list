@@ -50,6 +50,7 @@ def required_role(role: str):
     return authorization_decorator
 
 def auth_decorator(func):
+    @wraps(func)
     def wrapper(*args, **kwargs):
         authentication()
         return func(*args, **kwargs)

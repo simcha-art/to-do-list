@@ -1,34 +1,46 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, EmailStr
 from db.connection import session
-from db.repository import GroupRepository
+from db.repository import GroupRepository, UserRepository
+from flask import abort
 
 
 class CreateSchema(BaseModel):
-    admin_id: int
+    admin_email: EmailStr
     name: str
 
 
 class GroupService:
-    def __init__(self, repo: type[GroupRepository]):
+    def __init__(self, groups_repo: type[GroupRepository], users_repo: type[UserRepository]):
         self.session = session
-        self.repo = repo
+        self.groups_repo = groups_repo
+        self.users_repo = users_repo
 
     def create(self, data):
-        valid_data = CreateSchema.model_dump(**data)
+        valid_data = CreateSchema(**data).model_dump()
+        name, admin_email  = valid_data["name"], valid_data["admin_email"]
         with self.session() as current_session:
-            return self.repo(current_session).create(valid_data).to_dict()
+            users_repo = self.users_repo(current_session)
+            groups_repo = self.groups_repo(current_session)
+            user = users_repo.get_by_email(admin_email)
+            if not user:
+                abort(404, f"user with email {admin_email} not found")
+            if user.role == "group_admin":
+                abort(409, "The user is already an admin of another group")
+            user = users_repo.update(user, {"role": "group_admin"})
+            admin_id = user.id
+            return groups_repo.create({"name": name, "admin_id": admin_id}).to_dict()
 
     def get_by_filter(self, filters: dict):
         filters = filters if filters else {}
         with self.session() as current_session:
-            return list(group.to_dict() for group in self.repo(current_session).get(**filters))
+            return list(group.to_dict() for group in self.groups_repo(current_session).get(**filters))
 
     def get_by_id(self, id: int):
         with self.session() as current_session: 
-            group = self.repo(current_session).get_by_id(id)
+            group = self.groups_repo(current_session).get_by_id(id)
             if group:
                 group = group.to_dict()
                 
         return group
 
-group_service = GroupService(GroupRepository)
+group_service = GroupService(GroupRepository, UserRepository)

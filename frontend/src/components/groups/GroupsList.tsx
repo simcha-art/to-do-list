@@ -1,16 +1,29 @@
+import { useEffect } from "react";
 import { useAxios } from "../../hooks/useAxios";
 import type { Group } from "../../types";
 import CardsList from "../generics/CardsList";
 import GroupCard from "./GroupCard";
+import { useAtom } from "jotai";
+import { groupsAtom } from "../../atoms/GroupsAtom";
 
 function GroupsList() {
     const { loading, error, data, fetchApi } = useAxios<Group[]>();
-    fetchApi("/groups", "GET", {});
+    const [groups, setGroups] = useAtom(groupsAtom)
+
+    useEffect(() => {
+        if (data) {
+            setGroups(data)
+        }
+    }, [data, setGroups])
+
+    useEffect(() => {
+        fetchApi("/groups", "GET", {});
+    }, []);
     return (
         <CardsList
-            title="All groups"
+            title=""
             CardElement={GroupCard}
-            dataList={data ?? []}
+            dataList={groups ?? []}
             error={error}
             loading={loading}
         />

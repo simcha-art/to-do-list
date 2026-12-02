@@ -11,6 +11,7 @@ import Protected from "./components/Protected";
 import { useSetAtom } from "jotai";
 import { UserAtom } from "./atoms/UserAtom";
 import { useEffect } from "react";
+import GroupsPage from "./pages/groups/GroupsPage";
 
 function App() {
     const setUser = useSetAtom(UserAtom)
@@ -37,6 +38,7 @@ function App() {
                             <Route path="/mission-details/:id" element={<DetailedMissionPage />}/>
                             <Route path="/update-mission/:id" element={<UpdateMissionPage />}/>
                             <Route path="/new-mission" element={<NewMissionForm />}/>
+                            <Route path="/groups" element={<GroupsPage />}/>
                         </Route>
                     </Route>
                 </Routes>

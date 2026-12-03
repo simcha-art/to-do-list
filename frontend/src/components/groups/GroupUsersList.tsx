@@ -9,7 +9,7 @@ function GroupUsersList({ managed_group }: { managed_group: Group }) {
             dataList={managed_group.users}
             error=""
             loading={false}
-            title={`${managed_group.name}'s group members`}
+            title={``}
         />
     );
 }

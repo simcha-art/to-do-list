@@ -1,7 +1,8 @@
 import { useAtomValue } from 'jotai'
 import { UserAtom } from '../../atoms/UserAtom'
 import GroupUsersList from '../../components/groups/GroupUsersList'
-import { Alert } from '@mantine/core'
+import { Alert, Container, Title } from '@mantine/core'
+import AddUserToGroup from '../../components/groups/AddUserToGroup'
 
 function GroupUsersPage() {
     const user = useAtomValue(UserAtom)
@@ -10,7 +11,11 @@ function GroupUsersPage() {
         return <Alert color='red'>Oop's, You don't have any group 🤭</Alert>
     }
   return (
-    <GroupUsersList managed_group={user.managed_group}/>
+    <Container p={'lg'}>
+      <Title mb={"lg"} order={2}>{user.managed_group.name}</Title>
+      <AddUserToGroup />
+      <GroupUsersList managed_group={user.managed_group}/>
+    </Container>
   )
 }
 

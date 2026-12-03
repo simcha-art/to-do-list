@@ -12,7 +12,7 @@ function GroupUserCard({item}: {item: User}) {
             <Title order={3}>{item.name}</Title>
             <Text>Completed: {item.missions?.filter(m => m.is_finished).length}</Text>
             <Text>Pending: {item.missions?.filter(m => !m.is_finished).length}</Text>
-            <Button onClick={() => navigate("/groups/user-missions/:id")}>Show missions</Button>
+            <Button onClick={() => navigate(`/my-group/user-missions/${item.id}`)}>Show missions</Button>
         </Stack>
     </GenericCard>
   )

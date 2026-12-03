@@ -10,8 +10,8 @@ function GroupCard({item}: {item: Group}) {
         <Stack gap={"lg"}>
             <Title>{item.name}</Title>
             <Text>Admin: {item.admin.name}</Text>
-            <Text>Number of participants: {item.users.length}</Text>
-            <Button onClick={() => navigate(`/group-details/${item.id}`)} color="#ccddff">Details</Button>
+            <Text>Number of members: {item.users.length + 1}</Text>
+            <Button onClick={() => navigate(`/group-details/${item.id}`)} >Details</Button>
         </Stack>
     </GenericCard>
   )

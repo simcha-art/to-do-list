@@ -18,6 +18,7 @@ import GroupDetailsPage from "./pages/groups/GroupDetailsPage";
 import Welcome from "./components/Welcome";
 import { missionsAtom } from "./atoms/MissionsAtom";
 import GroupUsersPage from "./pages/groups/GroupUsersPage";
+import GroupMemberMissionsList from "./components/groups/GroupMemberMissionsList";
 
 
 function App() {
@@ -56,7 +57,7 @@ function App() {
                             <Route path="/groups" element={<GroupsPage />}/>
                             <Route path="/group-details/:id" element={<GroupDetailsPage />}/>
                             <Route path="/my-group/users" element={<GroupUsersPage />}/>
-                            <Route path="/my-group/user-missions/:id" />
+                            <Route path="/my-group/user-missions/:id" element={<GroupMemberMissionsList />}/>
                         </Route>
                         </>
                         }

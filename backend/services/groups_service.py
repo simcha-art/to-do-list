@@ -64,7 +64,7 @@ class GroupService:
             elif user.group_id:
                 abort(409, f"The user already has a group")
             user = users_repo.update(user, {"group_id": group_id})
-            group = group.to_dict()
+            return users_repo.get_by_id(group.admin_id).to_dict()
 
     def remove_user(self, data):
         valid_data = HandleUser(**data).model_dump()
@@ -80,8 +80,7 @@ class GroupService:
             elif user.group_id != group_id:
                 abort(400, f"The user is already not in this group")
             user = users_repo.update(user, {"group_id": None})
-            group = group.to_dict()
+            return users_repo.get_by_id(group.admin_id).to_dict()
 
-        return group
 
 group_service = GroupService(GroupRepository, UserRepository)

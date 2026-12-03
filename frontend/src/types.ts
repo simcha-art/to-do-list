@@ -1,12 +1,15 @@
 type Role = "user" | "p_admin" | "group_admin"
 
 export interface User {
-    id?: number,
+    id: number,
     name?: string,
     email?: string, 
     password?: string,
     role?: Role
+    missions?: Mission[]
+    managed_group?: Group
 }
+
 
 
 export interface Mission {
@@ -27,6 +30,3 @@ export interface Group {
     users: User[]
 }
 
-export interface UserWithMission extends User {
-    missions: Mission[]
-}

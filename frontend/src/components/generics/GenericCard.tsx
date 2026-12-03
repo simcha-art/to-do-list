@@ -9,7 +9,7 @@ function GenericCard({ children }: { children: ReactNode }) {
             p={10}
             withBorder
             bd={"2px solid gray"}
-            w={"30vw"}
+            miw={"30vw"}
         >
             {children}
         </Card>

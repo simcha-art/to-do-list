@@ -13,7 +13,7 @@ function Header() {
     const is_logged = localStorage.getItem("token")
     const role = useAtomValue(UserAtom).role
     function logout(){
-        setUser({})
+        setUser({id: -1})
         localStorage.removeItem("token")
         close()
         navigate("/")
@@ -31,6 +31,7 @@ function Header() {
                     <NavLink label="New" component={RouterLink} to={"/new-mission"} w={"auto"}/>
                     <NavLink label="My profile" component={RouterLink} to={"/user-details"} w={"auto"}/> 
                     {role === "p_admin" && <NavLink label="Groups" component={RouterLink} to={"/groups"} w={"auto"}/> }
+                    {role === "group_admin" && <NavLink label="My group" component={RouterLink} to={"/my-group/users"} w={"auto"}/> }
                 </Group>
                 <Button onClick={logout}>Logout</Button> 
                 </>

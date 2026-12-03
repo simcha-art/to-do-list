@@ -1,7 +1,7 @@
 import {  Button} from "@mantine/core";
 import { UserAtom } from "../../atoms/UserAtom";
 import { useSetAtom } from "jotai";
-import type { User, UserWithMission } from "../../types";
+import type { User } from "../../types";
 import { missionsAtom } from "../../atoms/MissionsAtom";
 import { useAxios } from "../../hooks/useAxios";
 import { useNavigate } from "react-router-dom";
@@ -26,17 +26,17 @@ function LoginForm_v2({ onSuccess }: { onSuccess: () => void }) {
         },
     ];
     const navigate = useNavigate();
-    const { loading, error, fetchApi } = useAxios<{user: UserWithMission, token: string}>();
+    const { loading, error, fetchApi } = useAxios<{user: User, token: string}>();
     const setUser = useSetAtom(UserAtom);
     const setMissions = useSetAtom(missionsAtom);
     async function handleSubmit(values: User) {
         const data = await fetchApi("/users/login", "POST", values);
         if (data) {
             const {user, token} = data
-            const { id, name, email, role ,missions } = user;
+            const { id, name, email, role ,missions, managed_group } = user;
 
-            setMissions(missions);
-            setUser({ id, name, email, role });
+            setMissions(missions!);
+            setUser({ id, name, email, role, managed_group });
             localStorage.setItem("token", token)
             onSuccess();
         }

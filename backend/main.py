@@ -63,7 +63,7 @@ def handle_pydantic_errors(err: ValidationError):
 
 @app.errorhandler(Exception)
 def handler_error(e: Exception):
-    print(e)
+    print(repr(e))
     code = e.code if hasattr(e, "code") else 500
     return jsonify({"error": str(e)}), code
 

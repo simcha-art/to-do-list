@@ -12,15 +12,16 @@ import { UserAtom } from "./atoms/UserAtom";
 import { useEffect, useState } from "react";
 import GroupsPage from "./pages/groups/GroupsPage";
 import { useAxios } from "./hooks/useAxios";
-import type { Group, UserWithMission } from "./types";
+import type {  User } from "./types";
 import {  Loader } from "@mantine/core";
 import GroupDetailsPage from "./pages/groups/GroupDetailsPage";
 import Welcome from "./components/Welcome";
 import { missionsAtom } from "./atoms/MissionsAtom";
+import GroupUsersPage from "./pages/groups/GroupUsersPage";
 
 
 function App() {
-    const {fetchApi} = useAxios<UserWithMission>()
+    const {fetchApi} = useAxios<User>()
     const [loading, setLoading] = useState<boolean>(true)
     const setUser = useSetAtom(UserAtom)
     const setMissions = useSetAtom(missionsAtom)
@@ -29,10 +30,10 @@ function App() {
         .then(user => {
             if (user) {
                 setUser(user)
-                setMissions(user.missions)
+                setMissions(user.missions!)
             }
         })
-        .catch(() => setUser({}))
+        .catch(() => setUser({id: -1}))
         .finally(() => setLoading(false))
     }, [setLoading, setUser])
     
@@ -54,6 +55,8 @@ function App() {
                             <Route path="/new-mission" element={<NewMissionForm />}/>
                             <Route path="/groups" element={<GroupsPage />}/>
                             <Route path="/group-details/:id" element={<GroupDetailsPage />}/>
+                            <Route path="/my-group/users" element={<GroupUsersPage />}/>
+                            <Route path="/my-group/user-missions/:id" />
                         </Route>
                         </>
                         }

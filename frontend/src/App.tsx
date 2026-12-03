@@ -1,7 +1,6 @@
 import { Route, Routes, BrowserRouter } from "react-router-dom";
 import RegisterPage from "./pages/users/RegisterPage";
 import UserDetailsPage from "./pages/users/UserDetailsPage";
-import LoginPage from "./pages/users/LoginPage";
 import MissionsList from "./components/missions/MissionsList";
 import DetailedMissionPage from "./pages/missions/DetailedMissionPage";
 import UpdateMissionPage from "./pages/missions/UpdateMissionPage";
@@ -13,18 +12,24 @@ import { UserAtom } from "./atoms/UserAtom";
 import { useEffect, useState } from "react";
 import GroupsPage from "./pages/groups/GroupsPage";
 import { useAxios } from "./hooks/useAxios";
-import type { User } from "./types";
-import { Loader } from "@mantine/core";
+import type { Group, UserWithMission } from "./types";
+import {  Loader } from "@mantine/core";
+import GroupDetailsPage from "./pages/groups/GroupDetailsPage";
+import Welcome from "./components/Welcome";
+import { missionsAtom } from "./atoms/MissionsAtom";
+
 
 function App() {
-    const {fetchApi} = useAxios<User>()
+    const {fetchApi} = useAxios<UserWithMission>()
     const [loading, setLoading] = useState<boolean>(true)
     const setUser = useSetAtom(UserAtom)
+    const setMissions = useSetAtom(missionsAtom)
     useEffect(() => {
         fetchApi("/users/me", "GET", {})
         .then(user => {
             if (user) {
                 setUser(user)
+                setMissions(user.missions)
             }
         })
         .catch(() => setUser({}))
@@ -39,7 +44,7 @@ function App() {
                     <Route element={<Layout />}>
                         {loading ? <Route element={<Loader />}/> : 
                         <>
-                        <Route path="/login" element={<LoginPage />}/>
+                        <Route path="/" element={<Welcome />}/>
                         <Route path="/register" element={<RegisterPage />}/>
                         <Route element={<Protected/>}>
                             <Route path="/user-details" element={<UserDetailsPage />}/>
@@ -48,6 +53,7 @@ function App() {
                             <Route path="/update-mission/:id" element={<UpdateMissionPage />}/>
                             <Route path="/new-mission" element={<NewMissionForm />}/>
                             <Route path="/groups" element={<GroupsPage />}/>
+                            <Route path="/group-details/:id" element={<GroupDetailsPage />}/>
                         </Route>
                         </>
                         }

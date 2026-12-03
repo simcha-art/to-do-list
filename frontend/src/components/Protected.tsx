@@ -4,7 +4,7 @@ function Protected() {
     useLocation()
     const is_logged = localStorage.getItem("token")
     if (!is_logged) {
-        return <Navigate to={"/login"} replace/>
+        return <Navigate to={"/"} replace/>
     }
   return (
         <Outlet />

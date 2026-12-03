@@ -8,10 +8,10 @@ function GroupsPage() {
     const [opened, { open, close }] = useDisclosure(false);
     return (
         <>
-            <Title order={2} mt={"lg"} size={"40"}>
+            <Title order={2} mt={"lg"} mb={"lg"} size={"40"}>
                 All Groups
             </Title>
-            <Popup close={close} open={open} opened={opened}>
+            <Popup close={close} open={open} opened={opened} buttonMessage="+ Add New Group">
                 <NewGroup onCancel={close} />
             </Popup>
             <GroupsList />

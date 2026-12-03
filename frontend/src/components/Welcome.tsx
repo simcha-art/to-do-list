@@ -2,7 +2,6 @@
 import {
   Badge,
   Box,
-  Button,
   Container,
   Group,
   Paper,
@@ -44,7 +43,7 @@ const features = [
   },
 ];
 
-export default function Welcome({moveToLogin} : {moveToLogin: () => void | undefined}) {
+export default function Welcome() {
   return (
     <Container size="lg" py={50}>
       <Paper
@@ -57,7 +56,6 @@ export default function Welcome({moveToLogin} : {moveToLogin: () => void | undef
         <Stack gap={35}>
           {/* Hero section */}
           <Stack align="center" gap="md" ta="center">
-            <Button color="blue" onClick={moveToLogin}>Move to login</Button>
             <ThemeIcon
               size={75}
               radius="xl"

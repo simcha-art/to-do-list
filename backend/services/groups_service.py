@@ -8,6 +8,10 @@ class CreateSchema(BaseModel):
     admin_email: EmailStr
     name: str
 
+class HandleUser(BaseModel):
+    user_email: EmailStr
+    group_id: int
+
 
 class GroupService:
     def __init__(self, groups_repo: type[GroupRepository], users_repo: type[UserRepository]):
@@ -43,6 +47,41 @@ class GroupService:
             if group:
                 group = group.to_dict()
                 
+        return group
+
+
+    def add_user(self, data):
+        valid_data = HandleUser(**data).model_dump()
+        group_id = valid_data.get("group_id")
+        user_email = valid_data.get("user_email")
+        with self.session() as current_session:
+            users_repo = self.users_repo(current_session)
+            groups_repo = self.groups_repo(current_session)
+            group = groups_repo.get_by_id(group_id)
+            user = users_repo.get_by_email(user_email)
+            if not user: 
+                abort(404, f"user with email {user_email} not found")
+            elif user.group_id:
+                abort(409, f"The user already has a group")
+            user = users_repo.update(user, {"group_id": group_id})
+            group = group.to_dict()
+
+    def remove_user(self, data):
+        valid_data = HandleUser(**data).model_dump()
+        group_id = valid_data.get("group_id")
+        user_email = valid_data.get("user_email")
+        with self.session() as current_session:
+            users_repo = self.users_repo(current_session)
+            groups_repo = self.groups_repo(current_session)
+            group = groups_repo.get_by_id(group_id)
+            user = users_repo.get_by_email(user_email)
+            if not user: 
+                abort(404, f"user with email {user_email} not found")
+            elif user.group_id != group_id:
+                abort(400, f"The user is already not in this group")
+            user = users_repo.update(user, {"group_id": None})
+            group = group.to_dict()
+
         return group
 
 group_service = GroupService(GroupRepository, UserRepository)

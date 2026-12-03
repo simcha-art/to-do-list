@@ -30,6 +30,18 @@ def get_all_groups():
     all_groups = group_service.get_by_filter({})
     return jsonify({"success": True, "data": all_groups}), 200
 
+@router.put("/add-user")
+def add_user_to_group():
+    body = request.get_json()
+    updated_group = group_service.add_user(body)
+    return jsonify({"success": True, "data": updated_group})
+
+@router.put("/remove-user")
+def remove_user_from_group():
+    body = request.get_json()
+    updated_group = group_service.remove_user(body)
+    return jsonify({"success": True, "data": updated_group})
+
 @router.get("/<string:id>")
 def get_group_by_id(id):
     founded_group = group_service.get_by_id(id)

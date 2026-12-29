@@ -1,5 +1,4 @@
 from pydantic import BaseModel, EmailStr
-from db.connection import session
 from db.repository import GroupRepository, UserRepository
 from flask import abort
 

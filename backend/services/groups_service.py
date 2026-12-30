@@ -27,7 +27,7 @@ class GroupService:
             abort(409, "The user is already an admin of another group")
         elif user["role"] == "p_admin":
             abort(400, "primary admin connot be change to a group admin")
-        user = self.users_repo.update(user, {"role": "group_admin"})
+        user = self.users_repo.update(user["id"], {"role": "group_admin"})
         admin_id = user["id"]
         return self.groups_repo.create({"name": name, "admin_id": admin_id})
 

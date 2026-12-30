@@ -36,7 +36,6 @@ def authorization(role: str):
     if request.method == "OPTIONS":
         return 
 
-    print(request.user)
     if not request.user.get("role") == role:
         abort(403, "unAuthorized")
 

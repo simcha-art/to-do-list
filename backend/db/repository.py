@@ -59,7 +59,7 @@ class UserRepository(BaseRepository):
         return doc
 
     def get_by_email(self, email):
-        doc = self.collection.find_one({"email": email})
+        doc = self.collection.find_one({"email": email.lower()})
         if doc:
             self.fix_doc_id(doc)
             self.join(doc)

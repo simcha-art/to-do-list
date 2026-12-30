@@ -19,16 +19,17 @@ class BaseRepository:
 
     def get_by_id(self, id: str):
         doc = self.collection.find_one({"_id": ObjectId(id)})
-        BaseRepository.fix_doc_id(doc)
-        doc = self.join(doc)
+        if doc:
+            BaseRepository.fix_doc_id(doc)
+            doc = self.join(doc)
         return doc
 
 
     def get(self, **filters):
         docs = []
         for doc in self.collection.find(filters):
-            doc = self.fix_doc_id(doc)
-            doc = self.join(doc)
+            self.fix_doc_id(doc)
+            self.join(doc)
             docs.append(doc)
         return docs
 
@@ -53,8 +54,9 @@ class UserRepository(BaseRepository):
 
     def get_by_email(self, email):
         doc = self.collection.find_one({"email": email})
-        doc = self.fix_doc_id(doc)
-        doc = self.join(doc)
+        if doc:
+            self.fix_doc_id(doc)
+            self.join(doc)
         return doc
 
 class MissionRepository(BaseRepository):

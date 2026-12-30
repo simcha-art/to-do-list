@@ -29,7 +29,7 @@ def get_user_details():
     user = user_service.get_by_email(user["email"])
     return jsonify({"success": True, "data": user})
 
-@router.put("/<string:id>")
+@router.put("/<int:id>")
 @auth_decorator
 def update_user_details(id):
     body = request.get_json()

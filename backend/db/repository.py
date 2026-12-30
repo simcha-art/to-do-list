@@ -1,57 +1,84 @@
-from .models import User, Mission, Group
-from sqlalchemy.orm import Session
-from sqlalchemy import select
-import bcrypt
+from pymongo.collection import Collection
+from db.connection import users_collection, missions_collection, groups_collection
 
 
 
 class BaseRepository:
 
-    def __init__(self, session: Session, cls: type[User] | type[Mission] | type[Group]):
-        self.session = session
-        self.cls = cls
+    def __init__(self, collection: Collection):
+        self.collection = collection
 
     def create(self, data: dict):
-        new_obj = self.cls(**data)
-        self.session.add(new_obj)
-        self.session.commit()
-        self.session.refresh(new_obj)
-        return new_obj
+        id = self.generate_id()
+        data["id"] = id
+        self.collection.insert_one(data)
+        return self.get_by_id(id)
 
-    def update(self, obj: User | Mission | Group, data: dict):
-        for key, val in data.items():
-            setattr(obj, key, val)
+    def update(self, id: int, data: dict):
+        self.collection.update_one({"id": id}, {"$set" : data})
+        return self.get_by_id(id)
 
-        self.session.commit()
-        self.session.refresh(obj)
-        return obj
+    def get_by_id(self, id: str):
+        doc = self.collection.find_one({"id": id})
+        if doc:
+            self.fix_doc_id(doc)
+            doc = self.join(doc)
+        return doc
 
-    def get_by_id(self, id):
-        return self.session.get(self.cls, id)
 
     def get(self, **filters):
-        query = select(self.cls)
-        for key, val in filters.items():
-            query = query.where(getattr(self.cls, key) == val)
-        return self.session.scalars(query).all()
+        docs = []
+        for doc in self.collection.find(filters):
+            self.fix_doc_id(doc)
+            self.join(doc)
+            docs.append(doc)
+        print("docs: ", docs)
+        return docs
+
+    def join(self, doc):
+        return doc
+
+    def generate_id(self) -> int:
+        all = self.get()
+        max_id = all[-1]["id"] if all else 0
+        return max_id + 1
+    
+    @staticmethod
+    def fix_doc_id(doc):
+        del doc["_id"]
+        return doc
 
 class UserRepository(BaseRepository):
-    def __init__(self, session):
-        super().__init__(session, User)
+    def __init__(self):
+        super().__init__(users_collection)
 
+    def join(self, doc):
+        managed_group = GroupRepository().get(admin_id=doc["id"])
+        doc["managed_group"] = managed_group[0] if managed_group else None
+        doc["missions"] = MissionRepository().get(user_id=doc["id"])
+        return doc
 
     def get_by_email(self, email):
-        query = select(User).where(User.email == email)
-        return self.session.scalars(query).first()
+        doc = self.collection.find_one({"email": email.lower()})
+        if doc:
+            self.fix_doc_id(doc)
+            self.join(doc)
+        return doc
 
 class MissionRepository(BaseRepository):
-    def __init__(self, session):
-        super().__init__(session, Mission)
-
+    def __init__(self):
+        super().__init__(missions_collection)
 
 class GroupRepository(BaseRepository):
-    def __init__(self, session):
-        super().__init__(session, Group)
+    def __init__(self):
+        super().__init__(groups_collection)
+
+    def join(self, doc):
+        doc["users"] = UserRepository().get(group_id=doc["id"])
+        admin = BaseRepository(users_collection).get(id=doc["admin_id"])[0]
+        del admin["password"]
+        doc["admin"] = admin
+        return doc
 
 
 

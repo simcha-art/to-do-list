@@ -1,16 +1,16 @@
 services:
-  postgres_db:
-    image: postgres:16-alpine
-    container_name: postgres_container
+  mongodb:
+    image: mongo:8.0
+    container_name: MongoDB_container
     restart: always
     environment:
-      POSTGRES_USER: simcha
-      POSTGRES_PASSWORD: simcha
-      POSTGRES_DB: to-dos
+      - MONGO_INITDB_ROOT_USERNAME=${MONGO_USER}
+      - MONGO_INITDB_ROOT_PASSWORD=${MONGO_PASSWORD}
+      - MONGO_INITDB_DATABASE=${MONGO_DB_NAME}
     ports:
-      - "5432:5432"
+      - "27017:27017"
     volumes:
-      - to-dos-data:/var/lib/postgresql/data
+      - to-dos-data:/data/db
 
 volumes:
   to-dos-data:

@@ -10,7 +10,7 @@ client = MongoClient(MONGO_URI)
 db = client["to-dos-data"]
 users_collection = db["users"]
 missions_collection = db["missions"]
-groups_collection = db["collections"]
+groups_collection = db["groups"]
 
 
 

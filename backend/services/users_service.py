@@ -2,6 +2,7 @@ from pydantic import BaseModel, EmailStr
 from typing import Literal
 from db.repository import UserRepository
 from bcrypt import checkpw, gensalt, hashpw
+from flask import abort
 
 
 Role = Literal["p_admin", "group_admin", "user"]
@@ -11,6 +12,7 @@ class NewUserSchema(BaseModel):
     email: EmailStr
     password: str
     role: Role = "user"
+    group_id: int | None = None
     
 
 class UpdateUserSchema(BaseModel):
@@ -18,6 +20,7 @@ class UpdateUserSchema(BaseModel):
     email: EmailStr | None = None
     password: str | None = None
     role: Role | None = None
+    group_id: int | None = None
 
 class LoginSchema(BaseModel):
     email: EmailStr
@@ -31,7 +34,7 @@ class UsersService:
 
     def login(self, body):
         valid_data = LoginSchema(**body).model_dump()
-        email = valid_data["email"]
+        email = valid_data["email"].lower()
         password: str = valid_data["password"]
         user = self.repo.get_by_email(email)
         if user:
@@ -42,6 +45,10 @@ class UsersService:
     def register(self, body):
         valid_data = NewUserSchema(**body).model_dump()
         valid_data["password"] = hashpw(valid_data["password"].encode("utf-8"), gensalt()).decode("utf-8")
+        valid_data["email"] = valid_data["email"].lower()
+        is_exist = self.repo.get_by_email(valid_data["email"])
+        if is_exist:
+            abort(409, "user is already exists")
         return self.repo.create(valid_data)
 
     def update(self, id, body):

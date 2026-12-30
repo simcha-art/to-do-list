@@ -1,6 +1,5 @@
 from pydantic import BaseModel
 from datetime import date as type_date
-from db.connection import session
 from db.repository import MissionRepository
 
 class NewMissionSchema(BaseModel):
@@ -27,41 +26,25 @@ def valid_update_mission(body: dict):
 
 class MissionsService:
     def __init__(self, repo: type[MissionRepository]):
-        self.session = session
         self.repo = repo
 
     def get_missions_by_filters(self, filters: dict):
-        with self.session() as current_session:
-            return list(mission.to_dict() for mission in self.repo(current_session).get(**filters))
+        return self.repo.get(**filters)
 
     def get_by_id(self, id):
-        with self.session() as current_session:
-            mission = self.repo(current_session).get_by_id(id)
-            if mission:
-                mission = mission.to_dict()
-            return mission
+        return self.repo.get_by_id(id)
 
     def create(self, body):
         valid_data = valid_create_mission(body)
-        with self.session() as current_session:
-            new_mission = self.repo(current_session).create(valid_data)
-        if new_mission:
-            new_mission = new_mission.to_dict()
-        return new_mission
+        return self.repo.create(valid_data)
 
     def update(self, id, body):
         valid_data = valid_update_mission(body)
-        with self.session() as current_session:
-            repo = self.repo(current_session)
-            origin_mission = repo.get_by_id(id)
-            if not origin_mission:
-                return None
-            updated_mission = repo.update(origin_mission, valid_data).to_dict()
-            return updated_mission
+        return self.repo.update(id, valid_data)
 
 
 
 
 
 
-mission_service = MissionsService(MissionRepository)
+mission_service = MissionsService(MissionRepository())

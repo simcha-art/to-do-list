@@ -45,7 +45,7 @@ def remove_user_from_group():
     updated_group = group_service.remove_user(body)
     return jsonify({"success": True, "data": updated_group})
 
-@router.get("/<string:id>")
+@router.get("/<int:id>")
 def get_group_by_id(id):
     founded_group = group_service.get_by_id(id)
     if not founded_group:
